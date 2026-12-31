@@ -1,0 +1,152 @@
+{
+  "tsume": "extended",
+  "omitted_drops": true,
+  "version": 2,
+  "sfen": "7s1/7pk/4R4/9/9/9/9/9/9 b N 1",
+  "line": [
+    "N*2d",
+    "1b1a",
+    "5c1c"
+  ],
+  "states": [
+    "7s1/7pk/4R4/9/9/9/9/9/9 b N 1",
+    "7s1/7pk/4R4/7N1/9/9/9/9/9 w - 2",
+    "7sk/7p1/4R4/7N1/9/9/9/9/9 b - 3",
+    "7sk/7p1/8R/7N1/9/9/9/9/9 w - 4"
+  ],
+  "pieces": [
+    {
+      "id": "p0",
+      "kind": "S",
+      "color": 1,
+      "promoted": false,
+      "location": "2a",
+      "xy": [
+        0.12,
+        0.16
+      ],
+      "dynamic": true
+    },
+    {
+      "id": "p1",
+      "kind": "P",
+      "color": 1,
+      "promoted": false,
+      "location": "2b",
+      "xy": [
+        0.12,
+        0.12
+      ],
+      "dynamic": true
+    },
+    {
+      "id": "p2",
+      "kind": "K",
+      "color": 1,
+      "promoted": false,
+      "location": "1b",
+      "xy": [
+        0.16,
+        0.12
+      ],
+      "dynamic": true
+    },
+    {
+      "id": "p3",
+      "kind": "R",
+      "color": 0,
+      "promoted": false,
+      "location": "5c",
+      "xy": [
+        0.0,
+        0.08
+      ],
+      "dynamic": true
+    },
+    {
+      "id": "p4",
+      "kind": "N",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:0",
+      "xy": [
+        0.226,
+        0.16
+      ],
+      "dynamic": true
+    }
+  ],
+  "ops": [
+    {
+      "ply": 1,
+      "piece": "p4",
+      "action": "drop",
+      "usi": "N*2d",
+      "src": [
+        0.226,
+        0.16
+      ],
+      "dst": [
+        0.12,
+        0.04
+      ],
+      "color_before": 0,
+      "color": 0,
+      "was_promoted": false,
+      "promoted": false,
+      "flip": false,
+      "yaw": false
+    },
+    {
+      "ply": 2,
+      "piece": "p2",
+      "action": "move",
+      "usi": "1b1a",
+      "src": [
+        0.16,
+        0.12
+      ],
+      "dst": [
+        0.16,
+        0.16
+      ],
+      "color_before": 1,
+      "color": 1,
+      "was_promoted": false,
+      "promoted": false,
+      "flip": false,
+      "yaw": false
+    },
+    {
+      "ply": 3,
+      "piece": "p3",
+      "action": "move",
+      "usi": "5c1c",
+      "src": [
+        0.0,
+        0.08
+      ],
+      "dst": [
+        0.16,
+        0.08
+      ],
+      "color_before": 0,
+      "color": 0,
+      "was_promoted": false,
+      "promoted": false,
+      "flip": false,
+      "yaw": false
+    }
+  ],
+  "seed": 20261220,
+  "jitter_mm": 4.0,
+  "tilt_deg": 3.0,
+  "trials": 0,
+  "mode": "ridge",
+  "camera": true,
+  "sensor_version": 1,
+  "bias_mm": [
+    0.0,
+    0.0
+  ]
+}

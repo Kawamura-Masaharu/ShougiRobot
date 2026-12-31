@@ -1,0 +1,21 @@
+{
+  "sfen": "9/9/9/9/1n7/9/P1g6/9/K8 w 2R2B3G3S3N4L17Ps 1",
+  "checks": [
+    "7g8h",
+    "S*9h",
+    "S*8h"
+  ],
+  "mate_in_one": [],
+  "three_ply": {
+    "S*8h": {
+      "9i9h": [
+        "8e9g+"
+      ]
+    }
+  },
+  "selected": [
+    "S*8h",
+    "9i9h",
+    "8e9g+"
+  ]
+}

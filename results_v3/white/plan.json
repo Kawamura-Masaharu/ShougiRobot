@@ -1,0 +1,578 @@
+{
+  "version": 2,
+  "sfen": "9/9/9/9/1n7/9/P1g6/9/K8 w 2R2B3G3S3N4L17Ps 1",
+  "line": [
+    "S*8h",
+    "9i9h",
+    "8e9g+"
+  ],
+  "states": [
+    "9/9/9/9/1n7/9/P1g6/9/K8 w 2R2B3G3S3N4L17Ps 1",
+    "9/9/9/9/1n7/9/P1g6/1s7/K8 b 2R2B3G3S3N4L17P 2",
+    "9/9/9/9/1n7/9/P1g6/Ks7/9 w 2R2B3G3S3N4L17P 3",
+    "9/9/9/9/9/9/+n1g6/Ks7/9 b 2R2B3G3S3N4L17Pp 4"
+  ],
+  "pieces": [
+    {
+      "id": "p0",
+      "kind": "N",
+      "color": 1,
+      "promoted": false,
+      "location": "8e",
+      "xy": [
+        -0.12,
+        0.0
+      ],
+      "dynamic": true
+    },
+    {
+      "id": "p1",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "9g",
+      "xy": [
+        -0.16,
+        -0.08
+      ],
+      "dynamic": true
+    },
+    {
+      "id": "p2",
+      "kind": "G",
+      "color": 1,
+      "promoted": false,
+      "location": "7g",
+      "xy": [
+        -0.08,
+        -0.08
+      ],
+      "dynamic": true
+    },
+    {
+      "id": "p3",
+      "kind": "K",
+      "color": 0,
+      "promoted": false,
+      "location": "9i",
+      "xy": [
+        -0.16,
+        -0.16
+      ],
+      "dynamic": true
+    },
+    {
+      "id": "p4",
+      "kind": "R",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:0",
+      "xy": [
+        0.226,
+        0.16
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p5",
+      "kind": "R",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:1",
+      "xy": [
+        0.226,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p6",
+      "kind": "B",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:2",
+      "xy": [
+        0.226,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p7",
+      "kind": "B",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:3",
+      "xy": [
+        0.226,
+        0.04
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p8",
+      "kind": "G",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:4",
+      "xy": [
+        0.226,
+        0.0
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p9",
+      "kind": "G",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:5",
+      "xy": [
+        0.226,
+        -0.04
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p10",
+      "kind": "G",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:6",
+      "xy": [
+        0.226,
+        -0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p11",
+      "kind": "S",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:7",
+      "xy": [
+        0.226,
+        -0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p12",
+      "kind": "S",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:8",
+      "xy": [
+        0.226,
+        -0.16
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p13",
+      "kind": "S",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:9",
+      "xy": [
+        0.266,
+        0.16
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p14",
+      "kind": "N",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:10",
+      "xy": [
+        0.266,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p15",
+      "kind": "N",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:11",
+      "xy": [
+        0.266,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p16",
+      "kind": "N",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:12",
+      "xy": [
+        0.266,
+        0.04
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p17",
+      "kind": "L",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:13",
+      "xy": [
+        0.266,
+        0.0
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p18",
+      "kind": "L",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:14",
+      "xy": [
+        0.266,
+        -0.04
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p19",
+      "kind": "L",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:15",
+      "xy": [
+        0.266,
+        -0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p20",
+      "kind": "L",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:16",
+      "xy": [
+        0.266,
+        -0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p21",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:17",
+      "xy": [
+        0.266,
+        -0.16
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p22",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:18",
+      "xy": [
+        0.306,
+        0.16
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p23",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:19",
+      "xy": [
+        0.306,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p24",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:20",
+      "xy": [
+        0.306,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p25",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:21",
+      "xy": [
+        0.306,
+        0.04
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p26",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:22",
+      "xy": [
+        0.306,
+        0.0
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p27",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:23",
+      "xy": [
+        0.306,
+        -0.04
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p28",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:24",
+      "xy": [
+        0.306,
+        -0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p29",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:25",
+      "xy": [
+        0.306,
+        -0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p30",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:26",
+      "xy": [
+        0.306,
+        -0.16
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p31",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:27",
+      "xy": [
+        0.346,
+        0.16
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p32",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:28",
+      "xy": [
+        0.346,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p33",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:29",
+      "xy": [
+        0.346,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p34",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:30",
+      "xy": [
+        0.346,
+        0.04
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p35",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:31",
+      "xy": [
+        0.346,
+        0.0
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p36",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:32",
+      "xy": [
+        0.346,
+        -0.04
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p37",
+      "kind": "P",
+      "color": 0,
+      "promoted": false,
+      "location": "hand0:33",
+      "xy": [
+        0.346,
+        -0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "id": "p38",
+      "kind": "S",
+      "color": 1,
+      "promoted": false,
+      "location": "hand1:0",
+      "xy": [
+        -0.226,
+        -0.16
+      ],
+      "dynamic": true
+    }
+  ],
+  "ops": [
+    {
+      "ply": 1,
+      "piece": "p38",
+      "action": "drop",
+      "usi": "S*8h",
+      "src": [
+        -0.226,
+        -0.16
+      ],
+      "dst": [
+        -0.12,
+        -0.12
+      ],
+      "color_before": 1,
+      "color": 1,
+      "was_promoted": false,
+      "promoted": false,
+      "flip": false,
+      "yaw": false
+    },
+    {
+      "ply": 2,
+      "piece": "p3",
+      "action": "move",
+      "usi": "9i9h",
+      "src": [
+        -0.16,
+        -0.16
+      ],
+      "dst": [
+        -0.16,
+        -0.12
+      ],
+      "color_before": 0,
+      "color": 0,
+      "was_promoted": false,
+      "promoted": false,
+      "flip": false,
+      "yaw": false
+    },
+    {
+      "ply": 3,
+      "piece": "p1",
+      "action": "capture",
+      "usi": "8e9g+",
+      "src": [
+        -0.16,
+        -0.08
+      ],
+      "dst": [
+        -0.226,
+        -0.16
+      ],
+      "color_before": 0,
+      "color": 1,
+      "was_promoted": false,
+      "promoted": false,
+      "flip": false,
+      "yaw": true
+    },
+    {
+      "ply": 3,
+      "piece": "p0",
+      "action": "move",
+      "usi": "8e9g+",
+      "src": [
+        -0.12,
+        0.0
+      ],
+      "dst": [
+        -0.16,
+        -0.08
+      ],
+      "color_before": 1,
+      "color": 1,
+      "was_promoted": false,
+      "promoted": true,
+      "flip": true,
+      "yaw": true
+    }
+  ],
+  "seed": 20261220,
+  "jitter_mm": 4.0,
+  "tilt_deg": 3.0,
+  "trials": 0,
+  "mode": "ridge",
+  "camera": true,
+  "sensor_version": 1,
+  "bias_mm": [
+    0.0,
+    0.0
+  ]
+}
