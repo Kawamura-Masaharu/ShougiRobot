@@ -1,0 +1,164 @@
+{
+  "default": {
+    "title": "基本形　１一玉と銀・桂の打ち込み",
+    "sfen": "8k/9/6G2/9/9/9/9/9/9 b SN2r2b3g3s3n4l18p 1",
+    "line": [
+      "S*2b",
+      "1a1b",
+      "N*2d"
+    ]
+  },
+  "king-2a": {
+    "title": "２一から１二へ玉が斜めに逃げる",
+    "sfen": "7k1/9/6G2/9/9/9/9/9/9 b SN2r2b3g3s3n4l18p 1",
+    "line": [
+      "S*2b",
+      "2a1b",
+      "N*2d"
+    ]
+  },
+  "mirror": {
+    "title": "左右反転した９一玉",
+    "sfen": "k8/9/2G6/9/9/9/9/9/9 b SN2r2b3g3s3n4l18p 1",
+    "line": [
+      "S*8b",
+      "9a9b",
+      "N*8d"
+    ]
+  },
+  "white": {
+    "title": "後手番　９九玉を詰める",
+    "sfen": "9/9/9/9/9/9/2g6/9/K8 w 2R2B3G3S3N4L18Psn 1",
+    "line": [
+      "S*8h",
+      "9i9h",
+      "N*8f"
+    ]
+  },
+  "branches": {
+    "title": "応手が二つ、最終手にも選択肢がある局面",
+    "sfen": "7k1/9/6G2/9/9/9/9/9/9 b RNr2b3g4s3n4l18p 1",
+    "line": [
+      "R*2b",
+      "2a3a",
+      "3c3b"
+    ]
+  },
+  "capture": {
+    "title": "玉が１二の角を取る",
+    "sfen": "8k/8B/6G2/9/9/9/9/9/9 b SN2rb3g3s3n4l18p 1",
+    "line": [
+      "S*2b",
+      "1a1b",
+      "N*2d"
+    ]
+  },
+  "promote": {
+    "title": "桂を１三で成って詰める",
+    "sfen": "8k/9/6G2/9/7N1/9/9/9/9 b S2r2b3g3s3n4l18p 1",
+    "line": [
+      "S*2b",
+      "1a1b",
+      "2e1c+"
+    ]
+  },
+  "capture-promote": {
+    "title": "歩を取りながら桂を成る",
+    "sfen": "8k/9/6G1p/9/7N1/9/9/9/9 b S2r2b3g3s3n4l17p 1",
+    "line": [
+      "S*2b",
+      "1a1b",
+      "2e1c+"
+    ]
+  },
+  "forced-promotion": {
+    "title": "一段目に跳ねた桂が必ず成る",
+    "sfen": "8k/6S2/6N2/9/9/9/9/9/9 b G2r2b3g3s3n4l18p 1",
+    "line": [
+      "3c2a+",
+      "1a1b",
+      "G*2c"
+    ]
+  },
+  "redrop": {
+    "title": "桂不成で取った桂を打ち直す",
+    "sfen": "7pk/9/6Gnp/9/6N2/9/9/9/9 b 2r2b3g4s2n4l16p 1",
+    "line": [
+      "3e2c",
+      "1a1b",
+      "N*2d"
+    ]
+  },
+  "redrop-promoted": {
+    "title": "取った成桂を生の桂に戻して打つ",
+    "sfen": "7pk/9/6G+np/9/6N2/9/9/9/9 b 2r2b3g4s2n4l16p 1",
+    "line": [
+      "3e2c",
+      "1a1b",
+      "N*2d"
+    ]
+  },
+  "white-promotion": {
+    "title": "後手番で歩を取りながら桂を成る",
+    "sfen": "9/9/9/9/1n7/9/P1g6/9/K8 w 2R2B3G3S3N4L17Ps 1",
+    "line": [
+      "S*8h",
+      "9i9h",
+      "8e9g+"
+    ]
+  },
+  "rook": {
+    "title": "駒台から打った飛車を続けて動かして成る",
+    "sfen": "8k/6S2/7P1/9/9/9/9/9/9 b Rr2b4g3s4n4l17p 1",
+    "line": [
+      "R*2a",
+      "1a1b",
+      "2a2b+"
+    ]
+  },
+  "interpose": {
+    "title": "玉方の合駒を飛車で取って成る",
+    "sfen": "8k/6S2/6G2/9/9/9/9/9/9 b Rr2b3g3s4n4l18p 1",
+    "line": [
+      "R*3a",
+      "P*2a",
+      "3a2a+"
+    ]
+  },
+  "double-capture": {
+    "title": "金を取らせて銀で取り返し、成る",
+    "sfen": "7pk/9/6SP1/9/9/9/9/9/9 b G2r2b3g3s4n4l16p 1",
+    "line": [
+      "G*2b",
+      "2a2b",
+      "3c2b+"
+    ]
+  },
+  "center": {
+    "title": "双方の玉を置き、中央に銀と桂を打つ",
+    "sfen": "9/9/4ppp2/5ks2/6l2/3G2g2/9/9/K8 b SN2r2b2g2s3n3l15p 1",
+    "line": [
+      "S*5e",
+      "4d4e",
+      "N*5g"
+    ]
+  },
+  "all-types": {
+    "title": "盤上に 14 種類の駒を置いた局面",
+    "sfen": "8k/9/6G2/9/9/lnsg5/pppppp3/+r+b+p+n+l+s3/rb2sg3 b SNgn2l11p 1",
+    "line": [
+      "S*2b",
+      "1a1b",
+      "N*2d"
+    ]
+  },
+  "promoted-rook": {
+    "title": "盤上の龍を横に動かして詰める",
+    "sfen": "8k/9/6+R2/9/9/9/9/9/9 b SNr2b4g3s3n4l18p 1",
+    "line": [
+      "S*2b",
+      "1a1b",
+      "3c1c"
+    ]
+  }
+}

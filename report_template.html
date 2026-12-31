@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>取った桂で、三手詰め | Physical AI 応用２</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#e4ebea;color:#172f43;font:10.3pt/1.72 Meiryo,"Noto Sans CJK JP","Yu Gothic","Hiragino Sans";print-color-adjust:exact;-webkit-print-color-adjust:exact}
+section{width:210mm;min-height:296mm;padding:13mm 15mm 17mm;margin:8mm auto;background:white;position:relative;break-after:page}
+section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;font-size:9pt;letter-spacing:.08em;color:#006b62}
+header{padding-bottom:3mm;border-bottom:2px solid}footer{position:absolute;bottom:8mm;left:15mm;right:15mm;border-top:1px solid #a8bdc0;padding-top:2mm;color:#526774}
+h1{font-size:22pt;line-height:1.45;margin:6mm 0 2mm}h2{font-size:13.5pt;color:#006b62;margin:5mm 0 1mm}
+p{margin:1.5mm 0}b{color:#006b62}small,figcaption{font-size:9pt;color:#455e6d}
+table{border-collapse:collapse;width:100%;font-size:9.4pt;font-variant-numeric:tabular-nums;margin:3mm 0}
+td,th{padding:1.6mm 2.2mm;text-align:left;border-bottom:1px solid #d2dedf}
+th{background:#162a40;color:white}tr:nth-child(even){background:#edf6f4}
+.photos,.sensor,.formula{display:flex;gap:5mm;align-items:center;margin:4mm 0}
+.sensor img{width:57%}.sensor p{font-size:9.6pt}figure{margin:0;flex:1;text-align:center}
+figure img{width:36mm;display:block;margin:0 auto 1.5mm}
+.formula{background:#eaf5f3;justify-content:space-around;font:italic 18pt Georgia,"Times New Roman";padding:3mm}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1}
+.frac span:first-child{border-bottom:1px solid;padding:0 .25em}
+svg{display:block;width:100%;margin:3mm 0 0;font-size:13px;fill:#49616d}
+.note{border-left:3px solid #08766c;padding:1mm 3mm;background:#f2f7f7}
+@media print{section{margin:0}body{background:white}}
+@media screen and (max-width:800px){section{width:100%;min-height:auto;margin:0 0 1em;padding:5vw}footer{position:static;margin-top:2em}.sensor,.formula{flex-wrap:wrap}.sensor img{width:100%}figure img{width:100%}td,th{font-size:3vw;padding:1vw}.formula{font-size:4.2vw}}
+</style>
+<body>
+<section>
+<header><strong>PHYSICAL AI 応用２　 /　最終課題</strong><span>01　 /　03</span></header>
+<h1>取った桂で、三手詰め</h1>
+<p>先手に持駒がない局面で、相手の成桂を取って裏返し、その桂をもう一度使って詰める。ロボットが駒のずれを画像から測り、両者の３手を最後まで指せるか、MuJoCo で検証した。</p>
+<h2>局面を読み、すべての応手を調べる</h2>
+<p>初形は SFEN で入力した。実演では、成桂を取る例題に５九玉と８七歩を加え、残りを玉方の持駒とした。攻方の王手は２二金と２三桂不成の２通り。どの応手にも詰め手があるのは２三桂不成だけで、１二玉に２四桂打で詰む。手順は指定していない。</p>
+<p><small>入力局面　7pk/9/6G+np/9/6N2/9/1P7/9/4K4 b 2r2b3g4s2n4l15p 1</small></p>
+<h2>３手を４回の把持に分ける</h2>
+<p>初手は、取る駒を先に駒台へ運び、空いた升へ自分の駒を進める。物体 ID を記録すると、最初に取った成桂と最後に打った桂が同じ <b>p3</b> だとわかる。</p>
+<table><thead><tr><th>棋譜</th><th>駒 ID</th><th>操作</th><th>上昇量 mm</th><th>配置誤差 mm</th></tr></thead><tbody>{{moves}}</tbody></table>
+<h2>画像から把持位置を求める</h2>
+<div class="sensor"><img src="{{photo}}" alt="模擬カメラで撮影した盤と両駒台。緑は駒、紫は校正用の印"><p>左は初手前の正射影画像。紫の４点で盤面座標と画像座標を対応付ける。緑の駒のうち、２三の成桂の中心は升の中心から左へ <b>3.635 mm</b>、下へ <b>1.733 mm</b> と推定した。真値との距離は 0.030 mm だった。</p></div>
+<p>駒種と移動元は計画から取得する。移動元の周囲 40 mm 四方を 64 × 64 画素で切り出し、輪郭の重心や端点など12特徴を標準化する。合成画像2,400枚で学習したリッジ回帰で XY のずれを推定した。RGB 観測では真の駒位置を評価と記録にだけ使う。</p>
+<footer><span>AI 将棋ロボット</span><span>探索と画像認識</span></footer>
+</section>
+<section>
+<header><strong>PHYSICAL AI 応用２　 /　最終課題</strong><span>02　 /　03</span></header>
+<h1>両指で駒を保持したまま裏返す</h1>
+<p>８軸の位置指令を組み合わせ、駒の移動、向きの変更、表裏の反転を行う。初期配置後の駒は自由物体として扱い、指との接触と摩擦で運ぶ。盤上の駒と操作対象の持駒に物理計算を適用した。</p>
+<table><tr><th>機構</th><th>軸数</th><th>役割</th></tr>
+<tr><td>直動 X・Y・Z</td><td>３</td><td>測った位置へ接近し、下降、持ち上げ、運搬を行う。</td></tr>
+<tr><td>手首の旋回</td><td>１</td><td>鉛直軸回りに回し、先手と後手の向きを切り替える。</td></tr>
+<tr><td>左右の指</td><td>２</td><td>左右から駒を挟み、着地後に開く。</td></tr>
+<tr><td>左右の指先パッド</td><td>２</td><td>横軸回りに同期して半回転し、駒の表裏を変える。</td></tr></table>
+<p>相手の成桂を取るときは、パッドの半回転で表裏と向きを同時に変える。自分の桂を成るときは、さらに手首を半回転させて自分の向きを保つ。後手番の８八銀打、９八玉、９七桂成でも、歩を後手の駒台に移してから桂を反転できた。</p>
+<h2>５次曲線で各軸の目標位置を補間する</h2>
+<p>各動作区間の始点を <i>q</i><sub>0</sub>、終点を <i>q</i><sub>f</sub>、所要時間を <i>T</i> とする。経過時間 <i>t</i> を正規化し、直動軸の変位と回転軸の角度に同じ補間式を使う。制御周期は 1 ms とした。</p>
+<div class="formula"><span>q(t) = q<sub>0</sub> + (q<sub>f</sub> − q<sub>0</sub>)(10s<sup>3</sup> − 15s<sup>4</sup> + 6s<sup>5</sup>)</span><span>s = <span class="frac"><span>t</span><span>T</span></span></span></div>
+<svg viewBox="0 0 660 148" role="img" aria-label="指令位置は滑らかに増え、速度と加速度は両端でゼロになる">{{curves}}</svg>
+<small>５次補間の指令波形。横軸は時間、縦軸は各量の最大絶対値で正規化した値。</small>
+<p>補間係数の１階微分は 30s²(1−s)²、２階微分は 60s(1−s)(1−2s) となる。どちらも s = 0 と 1 で消えるため、<b>始点と終点で指令速度と加速度がともにゼロ</b>になる。動き始めと停止時の急な加速を避け、把持した駒が指の間で滑ったり落下したりするのを抑える狙いがある。</p>
+<p class="note">成桂 p3 の反転中は、10 ms ごとの記録で {{contact}} 点に両指の接触があった。開閉軸の駆動力の絶対値は左右平均 {{force}} N。接触力そのものは測っていない。補間方式単独の効果は未評価である。</p>
+<footer><span>AI 将棋ロボット</span><span>接触と軌道生成</span></footer>
+</section>
+<section>
+<header><strong>PHYSICAL AI 応用２　 /　最終課題</strong><span>03　 /　03</span></header>
+<h1>どこをつかむか、いつ置き直すか</h1>
+<h2>同じ30組の初期ずれで把持位置の決め方を比較</h2>
+<p>１一玉・３三金、持駒は銀と桂。各軸 ±4 mm、角度 ±3 度の範囲でずらした。乱数種は 20261220〜20261249。再把持は無効とし、平均と95％点は失敗を含む全90操作で計算した。</p>
+<table><tr><th>把持位置</th><th>３手成功</th><th>操作成功</th><th>平均誤差 mm</th><th>95％点 mm</th></tr>{{scores}}</table>
+<p>外接矩形とリッジ回帰はどちらも全試行で詰めた。リッジ回帰の平均配置誤差は外接矩形より約92％小さい。持ち上げ量が30 mm超、中心誤差が2 mm以内、高さ誤差が0.5 mm未満、向きと傾きの誤差が各5度未満、他駒の変位が1 mm未満なら操作成功とした。</p>
+<h2>指を退避し、画像で測ったずれが 2 mm を超えたら１回だけ再把持</h2>
+<div class="photos">
+<figure><img src="{{first}}" alt="駒台で右にずれた桂"><figcaption>駒台への配置後　5.000 mm</figcaption></figure>
+<figure><img src="{{second}}" alt="中央に戻った桂"><figcaption>置き直し後　0.042 mm</figcaption></figure>
+<figure><img src="{{stop}}" alt="銀の輪郭が白枠を越える"><figcaption>銀が 14 mm ずれて停止</figcaption></figure>
+</div>
+<small>白枠は観測範囲、十字は目標。数値は評価用の真値。左２枚では同じ桂を再反転せずに運んだ。</small>
+<p>基本形の銀の着手先を 1、3、5 mm ずつ各10方向にずらした。3・5 mm では<b>20回すべてで補正後の誤差が 2 mm 以内</b>になった。1 mm で不要な補正はなく、30回の認識失敗は０回。他駒の最大変位は 0.000 mm だった。別試験で輪郭が欠けた場合と、２回とも 5 mm の偏りが続いた場合は、失敗を記録して停止した。</p>
+<h2>局面を変えた検証と限界</h2>
+<p>18例題と156派生局面に対し、RGB 画像による把持で356手順の全1,264操作に成功した。駒取り196回、反転222回、最大配置誤差は 0.0449 mm。各手順の乱数種は 20261220 の１つである。既知の初形と固定照明・単色の駒を使ったため、実機での精度は保証できない。次は遮蔽や照明の変動で停止率がどう変わるかを調べたい。</p>
+<p class="note">本人が任意局面への対応、無駄合の判定範囲、画像制御と比較評価の方針を設定した。実装・実験・資料作成には Codex を使用した。</p>
+<footer><span>AI 将棋ロボット</span><span>実験と考察</span></footer>
+</section></body></html>
